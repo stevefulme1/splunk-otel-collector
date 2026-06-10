@@ -433,19 +433,27 @@ func TestDefaultAgentConfig(t *testing.T) {
 						},
 					},
 				},
-				"processors": map[string]any{
-					"batch": map[string]any{
-						"metadata_keys": []any{"X-SF-Token"},
-					},
-					"memory_limiter": map[string]any{
-						"check_interval": "2s",
-						"limit_mib":      460,
-					},
-					"resourcedetection": map[string]any{
-						"detectors": []any{"gcp", "ecs", "ec2", "azure", "system"},
-						"override":  true,
+			"processors": map[string]any{
+				"batch": map[string]any{
+					"metadata_keys": []any{"X-SF-Token"},
+				},
+				"memory_limiter": map[string]any{
+					"check_interval": "2s",
+					"limit_mib":      460,
+				},
+				"resourcedetection": map[string]any{
+					"detectors": []any{"gcp", "ecs", "ec2", "azure", "system"},
+					"override":  true,
+				},
+				"transform/limit_histogram_buckets": map[string]any{
+					"metric_statements": []any{
+						map[string]any{
+							"context":    "datapoint",
+							"statements": []any{`merge_histogram_buckets(31, method="limit_buckets")`},
+						},
 					},
 				},
+			},
 				"receivers": map[string]any{
 					"fluent_forward": map[string]any{"endpoint": fmt.Sprintf("%s:8006", ip)},
 					"host_metrics": map[string]any{
@@ -519,11 +527,11 @@ func TestDefaultAgentConfig(t *testing.T) {
 							"processors": []any{"memory_limiter", "batch", "resourcedetection"},
 							"receivers":  []any{"smartagent/processlist"},
 						},
-						"metrics": map[string]any{
-							"exporters":  []any{"signalfx"},
-							"processors": []any{"memory_limiter", "batch", "resourcedetection"},
-							"receivers":  []any{"host_metrics", "otlp"},
-						},
+					"metrics": map[string]any{
+						"exporters":  []any{"signalfx"},
+						"processors": []any{"memory_limiter", "transform/limit_histogram_buckets", "batch", "resourcedetection"},
+						"receivers":  []any{"host_metrics", "otlp"},
+					},
 						"metrics/internal": map[string]any{
 							"exporters":  []any{"signalfx"},
 							"processors": []any{"memory_limiter", "batch", "resourcedetection"},
