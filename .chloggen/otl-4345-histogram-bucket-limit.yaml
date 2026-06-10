@@ -8,7 +8,7 @@ component: config
 note: Add `transform/limit_histogram_buckets` processor to default agent metrics pipeline to cap explicit histogram buckets at 31.
 
 # One or more tracking issues related to the change
-issues: [OTL-4345]
+issues: [7646]
 
 # (Optional) One or more lines of additional information to render under the primary note.
 # These lines will be padded with 2 spaces and then inserted directly into the document.
