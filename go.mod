@@ -828,9 +828,6 @@ replace (
 	github.com/influxdata/telegraf => github.com/signalfx/telegraf v0.10.2-0.20250228233359-931557f78bed
 )
 
-// TODO: remove once opentelemetry-collector-contrib v0.154.0 is released.
-// Required for merge_histogram_buckets(limit_buckets) support (OTL-4345 / upstream #48530).
-
 // Docker Engine 29 moved the old github.com/docker/docker module to github.com/moby/moby/v2.
 // v2.0.0-beta.8 is the module version resolved from the docker-v29.3.1 tag.
 replace github.com/docker/docker => github.com/moby/moby/v2 v2.0.0-beta.8
