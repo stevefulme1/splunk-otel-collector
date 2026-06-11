@@ -4,12 +4,12 @@ go 1.26.4
 
 require (
 	github.com/stretchr/testify v1.11.1
-	go.opentelemetry.io/collector/component v1.60.0
-	go.opentelemetry.io/collector/confmap v1.60.0
-	go.opentelemetry.io/collector/consumer v1.60.0
-	go.opentelemetry.io/collector/pdata v1.60.0
-	go.opentelemetry.io/collector/processor v1.60.0
-	go.opentelemetry.io/collector/processor/processorhelper v0.154.0
+	go.opentelemetry.io/collector/component v1.60.1-0.20260610175752-7eebd2ff4d33
+	go.opentelemetry.io/collector/confmap v1.60.1-0.20260610175752-7eebd2ff4d33
+	go.opentelemetry.io/collector/consumer v1.60.1-0.20260610175752-7eebd2ff4d33
+	go.opentelemetry.io/collector/pdata v1.60.1-0.20260610175752-7eebd2ff4d33
+	go.opentelemetry.io/collector/processor v1.60.1-0.20260610175752-7eebd2ff4d33
+	go.opentelemetry.io/collector/processor/processorhelper v0.154.1-0.20260610175752-7eebd2ff4d33
 	go.uber.org/zap v1.28.0
 )
 
